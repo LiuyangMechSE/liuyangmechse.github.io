@@ -356,6 +356,12 @@
     "text": "Awards & Honors"
   },
   {
+    "type": "award_entry",
+    "text": "Conference Presentation Award",
+    "institution": "Graduate College, University of Illinois Urbana-Champaign",
+    "date": "Fall 2026"
+  },
+  {
     "type": "pair",
     "text": "Undergraduate Technology Innovation Award\tGovernment of Zhejiang Province, China"
   },

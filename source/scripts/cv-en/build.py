@@ -34,6 +34,9 @@ for name in ORDER:
             role,date=old[i+1]['text'].split('\t')
             block.extend([rec('entry',course),rec('metadata',institution+'\t'+date),rec('role',role)])
     elif name=='Awards & Honors':
+        for a in [r for r in old[1:] if r['type']=='award_entry']:
+            block.extend([rec('entry',a['text']),rec('metadata',a['institution']+'\t'+a['date'])])
+        old=[r for r in old if r['type']!='award_entry']
         title,institution=old[1]['text'].split('\t'); role,date=old[2]['text'].split('\t')
         block.extend([rec('entry',title),rec('metadata',institution+'\t'+date),rec('role',role)])
         block.extend(old[3:])
@@ -155,7 +158,7 @@ for sty in D.styles:
 for node in [D.styles['Title']._element, D.paragraphs[0]._p]:
     for border_node in list(node.iter(qn('w:pBdr'))):
         border_node.getparent().remove(border_node)
-out=ROOT/'Liuyang-Cheng-CV-en-20261214.docx'
+out=ROOT/'Liuyang-Cheng-CV-en-20261214-award.docx'
 D.save(out)
 print(out)
 for i,r in enumerate(records): print(i,r['type'],repr(r['text']))
