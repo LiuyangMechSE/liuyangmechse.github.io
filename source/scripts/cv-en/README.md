@@ -15,3 +15,5 @@ Publisher: https://www.pnas.org/doi/10.1073/pnas.2604227123
 Only PDFs are website publication artifacts. Keep generated Word documents off the public website.
 
 Further revision on November 11, 2026: expected graduation changed to February 2027 at the author’s request; CM3 manuscript bibliographic details are added from the current manuscript source, without implying journal submission or publication.
+
+December 14, 2026: CM3 moved to Preprints as arXiv:2612.17746, with the verified title and unchanged author order. The current PDF is Liuyang-Cheng-CV-en-20261214.pdf.

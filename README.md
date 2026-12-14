@@ -77,7 +77,7 @@ The SES 2026 entry records Liuyang Cheng’s oral presentation, “Soft Spiral O
 
 The home page contains six verified papers/preprints initially checked on September 13, 2026. The J-curve paper was published in PNAS 123(46), e2604227123, on November 11, 2026 (DOI: 10.1073/pnas.2604227123). Its publisher link is primary, with the existing arXiv link retained separately as the preprint; the October 5 acceptance remains a historical News entry. `publication-sources.json` records their primary-source evidence. Direct access to Google Scholar profile `MMkH8L0AAAAJ` and its portrait was blocked (403/429), so the initial import is **not verified as a complete Scholar list** and the existing lab portrait remains.
 
-The separate **Manuscripts in preparation** section includes the CM3 manuscript, “Continuous manufacturing and array control of long supercoiled artificial muscle.” Its title and author order were checked against the author manuscript on November 11, 2026. It is not a journal publication or a submitted/accepted paper; no private manuscript link or file is published.
+The CM3 paper, “Continuous Manufacturing, Dynamic Control, and Array Synchronization of Long Supercoiled Artificial Muscle,” appears in Publications as an [arXiv preprint](https://arxiv.org/abs/2612.17746). No journal status is claimed.
 
 A weekly ChatGPT automation checks this Scholar profile and updates the site through the connected GitHub account. If Scholar is blocked, it leaves the existing records intact and reports the block. It must not remove entries based on an incomplete result or attribute another author's work by name alone. This is a scheduled ChatGPT task; it is not a browser timer or GitHub Actions scraper.
 

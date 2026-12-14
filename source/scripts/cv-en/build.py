@@ -66,7 +66,7 @@ D.core_properties.subject='Curriculum vitae'
 D.core_properties.keywords=''
 
 # Original document highlights the CV owner's name and journal/conference titles.
-italics=['Advanced Intelligent Systems','Advanced Science','International Journal of Mechanical Sciences','Proceedings of the National Academy of Sciences','Smart Materials, Adaptive Structures, and Intelligent Systems','Society of Engineering Science','Advanced Robotics Research']
+italics=['Continuous manufacturing, dynamic control, and array synchronization of long supercoiled artificial muscle','Advanced Intelligent Systems','Advanced Science','International Journal of Mechanical Sciences','Proceedings of the National Academy of Sciences','Smart Materials, Adaptive Structures, and Intelligent Systems','Society of Engineering Science','Advanced Robotics Research']
 
 def hyperlink(p,text,url):
     h=OxmlElement('w:hyperlink'); h.set(qn('r:id'),p.part.relate_to(url,RT.HYPERLINK,is_external=True))
@@ -77,9 +77,10 @@ def hyperlink(p,text,url):
     r.append(rp); t=OxmlElement('w:t'); t.text=text; r.append(t); h.append(r); p._p.append(h)
 
 def text_runs(p,text,all_bold=False,all_italic=False,size=None):
-    regex='('+ '|'.join(re.escape(s) for s in ['https://doi.org/10.1002/aisy.70490','https://doi.org/10.1073/pnas.2604227123','Cheng, L.','Liuyang Cheng']+italics) +')'
+    regex='('+ '|'.join(re.escape(s) for s in ['https://doi.org/10.1002/aisy.70490','https://doi.org/10.1073/pnas.2604227123','Cheng, L.','Liuyang Cheng','arXiv:2612.17746']+italics) +')'
     for s in re.split(regex,text):
         if not s: continue
+        if s=='arXiv:2612.17746': hyperlink(p,s,'https://arxiv.org/abs/2612.17746'); continue
         if s.startswith('https://'): hyperlink(p,s,s); continue
         r=p.add_run(s); r.font.name='Times New Roman'; r.bold=all_bold or s in ('Cheng, L.', 'Liuyang Cheng') and text!=s; r.italic=all_italic or s in italics
         if size: r.font.size=Pt(size)
@@ -154,7 +155,7 @@ for sty in D.styles:
 for node in [D.styles['Title']._element, D.paragraphs[0]._p]:
     for border_node in list(node.iter(qn('w:pBdr'))):
         border_node.getparent().remove(border_node)
-out=ROOT/'Liuyang-Cheng-CV-en-20261111-r2.docx'
+out=ROOT/'Liuyang-Cheng-CV-en-20261214.docx'
 D.save(out)
 print(out)
 for i,r in enumerate(records): print(i,r['type'],repr(r['text']))
